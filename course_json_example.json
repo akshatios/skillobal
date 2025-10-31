@@ -1,0 +1,15 @@
+{
+  "title": "Python Programming Masterclass",
+  "description": "Complete Python course from beginner to advanced level",
+  "image_url": "https://example.com/python-course-image.jpg",
+  "rating": 4.5,
+  "price": 2999,
+  "instructor": "John Doe",
+  "visible": true,
+  "cat_id": "507f1f77bcf86cd799439011",
+  "category": "Programming",
+  "licence_key": "PY-2024-001",
+  "content_language": "English",
+  "video_title": "Introduction to Python",
+  "video_description": "First lesson covering Python basics"
+}

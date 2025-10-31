@@ -1,0 +1,1 @@
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload --limit-max-requests 1000 --timeout-keep-alive 30 --limit-request-line 8192 --limit-request-fields 1000 --limit-request-field-size 16384

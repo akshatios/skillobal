@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillobal - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1><i class="fas fa-graduation-cap"></i> Skillobal Admin</h1>
+                <p>Manage your learning platform</p>
+            </div>
+            
+            <div class="default-credentials">
+                <i class="fas fa-info-circle"></i>
+                <strong>Default Credentials:</strong><br>
+                Email: admin@gmail.com<br>
+                Password: admin12345
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" name="email" value="admin@gmail.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" name="password" value="admin12345" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            
+            <div id="message"></div>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div id="dashboardContainer" class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-graduation-cap"></i> Skillobal</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="courses">
+                    <i class="fas fa-book"></i> Courses
+                </a>
+                <a href="#" class="nav-item" data-section="videos">
+                    <i class="fas fa-video"></i> Videos
+                </a>
+                <a href="#" class="nav-item" data-section="livestream">
+                    <i class="fas fa-broadcast-tower"></i> Live Stream
+                </a>
+                <a href="#" class="nav-item" data-section="users">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <a href="#" class="nav-item" data-section="enrollment">
+                    <i class="fas fa-user-graduate"></i> Enrollments
+                </a>
+                <a href="#" class="nav-item" data-section="slider">
+                    <i class="fas fa-images"></i> Slider
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-danger" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="content-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div class="user-info">
+                    <span id="userEmail">admin@gmail.com</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCourses">0</h3>
+                            <p>Total Courses</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalVideos">0</h3>
+                            <p>Total Videos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeStreams">0</h3>
+                            <p>Active Streams</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Recent Activity</h3>
+                        </div>
+                        <div class="card-body" id="dashboardData">
+                            <p>Loading dashboard data...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Courses Section -->
+            <div id="coursesSection" class="content-section">
+                <div class="section-header">
+                    <h2>Course Management</h2>
+                    <button class="btn btn-primary" onclick="showCreateCourseModal()">
+                        <i class="fas fa-plus"></i> Add Course
+                    </button>
+                </div>
+                
+                <div class="filters">
+                    <input type="text" id="courseSearch" placeholder="Search courses..." class="search-input">
+                    <button class="btn btn-secondary" onclick="loadCourses()">
+                        <i class="fas fa-refresh"></i> Refresh
+                    </button>
+                </div>
+                
+                <div id="coursesGrid" class="courses-grid">
+                    <p>Click refresh to load courses</p>
+                </div>
+            </div>
+
+            <!-- Videos Section -->
+            <div id="videosSection" class="content-section">
+                <div class="section-header">
+                    <h2>Video Management</h2>
+                    <button class="btn btn-primary" onclick="showUploadVideoModal()">
+                        <i class="fas fa-upload"></i> Upload Video
+                    </button>
+                </div>
+                
+                <div class="video-filters">
+                    <select id="courseSelect" class="form-select">
+                        <option value="">Select Course</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="loadVideos()">
+                        <i class="fas fa-search"></i> Load Videos
+                    </button>
+                </div>
+                
+                <div id="videosGrid" class="videos-grid">
+                    <p>Select a course to view videos</p>
+                </div>
+            </div>
+
+            <!-- Live Stream Section -->
+            <div id="livestreamSection" class="content-section">
+                <div class="section-header">
+                    <h2>Live Stream Management</h2>
+                    <button class="btn btn-primary" onclick="showCreateStreamModal()">
+                        <i class="fas fa-plus"></i> Create Stream
+                    </button>
+                </div>
+                
+                <div class="stream-controls">
+                    <button class="btn btn-secondary" onclick="loadActiveStreams()">
+                        <i class="fas fa-refresh"></i> Refresh Streams
+                    </button>
+                </div>
+                
+                <div id="streamsGrid" class="streams-grid">
+                    <p>Click refresh to load active streams</p>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="usersSection" class="content-section">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                </div>
+                
+                <div class="user-controls">
+                    <button class="btn btn-secondary" onclick="loadUsers()">
+                        <i class="fas fa-refresh"></i> Load Users
+                    </button>
+                </div>
+                
+                <div id="usersTable" class="users-table">
+                    <p>Click load users to view all users</p>
+                </div>
+            </div>
+
+            <!-- Enrollment Section -->
+            <div id="enrollmentSection" class="content-section">
+                <div class="section-header">
+                    <h2>Enrollment Management</h2>
+                    <button class="btn btn-primary" onclick="showEnrollModal()">
+                        <i class="fas fa-user-plus"></i> Enroll User
+                    </button>
+                </div>
+                
+                <div class="enrollment-filters">
+                    <input type="text" id="userIdInput" placeholder="Enter User ID" class="form-input">
+                    <button class="btn btn-secondary" onclick="loadEnrollments()">
+                        <i class="fas fa-search"></i> Load Enrollments
+                    </button>
+                </div>
+                
+                <div id="enrollmentsGrid" class="enrollments-grid">
+                    <p>Enter user ID to view enrollments</p>
+                </div>
+            </div>
+
+            <!-- Slider Section -->
+            <div id="sliderSection" class="content-section">
+                <div class="section-header">
+                    <h2>Slider Management</h2>
+                </div>
+                
+                <div class="slider-controls">
+                    <button class="btn btn-secondary" onclick="loadSliderData()">
+                        <i class="fas fa-refresh"></i> Load Slider Data
+                    </button>
+                </div>
+                
+                <div id="sliderData" class="slider-data">
+                    <p>Click load to view slider data</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Course Modal -->
+    <div id="createCourseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Course</h3>
+                <span class="close" onclick="closeModal('createCourseModal')">&times;</span>
+            </div>
+            <form id="courseForm" enctype="multipart/form-data">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Course Title</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="instructor">Instructor</label>
+                        <input type="text" id="instructor" name="instructor" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="image_url">Image URL</label>
+                        <input type="url" id="image_url" name="image_url" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Price</label>
+                        <input type="number" id="price" name="price" step="0.01" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="rating">Rating (0-5)</label>
+                        <input type="number" id="rating" name="rating" min="0" max="5" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input type="text" id="category" name="category">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="video_title">Video Title (Optional)</label>
+                    <input type="text" id="video_title" name="video_title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="video_description">Video Description (Optional)</label>
+                    <textarea id="video_description" name="video_description" rows="2"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="video_file">Upload Video (Optional)</label>
+                    <input type="file" id="video_file" name="video_file" accept="video/*">
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createCourseModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="createCourseBtn">Create Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Details Modal -->
+    <div id="courseDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Course Details</h3>
+                <span class="close" onclick="closeModal('courseDetailsModal')">&times;</span>
+            </div>
+            <div id="courseDetailsContent" class="modal-body">
+                <!-- Course details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Video Modal -->
+    <div id="uploadVideoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Upload Video</h3>
+                <span class="close" onclick="closeModal('uploadVideoModal')">&times;</span>
+            </div>
+            <form id="videoUploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="videoCourseId">Course ID</label>
+                    <input type="text" id="videoCourseId" name="course_id" required>
+                </div>
+                <div class="form-group">
+                    <label for="videoTitle">Video Title</label>
+                    <input type="text" id="videoTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="videoDescription">Video Description</label>
+                    <textarea id="videoDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="videoOrder">Order</label>
+                    <input type="number" id="videoOrder" name="order" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="videoFileUpload">Video File</label>
+                    <input type="file" id="videoFileUpload" name="video_file" accept="video/*" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('uploadVideoModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="uploadVideoBtn">Upload Video</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Stream Modal -->
+    <div id="createStreamModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Live Stream</h3>
+                <span class="close" onclick="closeModal('createStreamModal')">&times;</span>
+            </div>
+            <form id="streamForm">
+                <div class="form-group">
+                    <label for="streamTitle">Stream Title</label>
+                    <input type="text" id="streamTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="streamDescription">Stream Description</label>
+                    <textarea id="streamDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="streamCourseId">Course ID (Optional)</label>
+                    <input type="text" id="streamCourseId" name="course_id">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createStreamModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="createStreamBtn">Create Stream</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Enroll User Modal -->
+    <div id="enrollModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Enroll User</h3>
+                <span class="close" onclick="closeModal('enrollModal')">&times;</span>
+            </div>
+            <form id="enrollForm">
+                <div class="form-group">
+                    <label for="enrollUserId">User ID</label>
+                    <input type="text" id="enrollUserId" name="user_id" required>
+                </div>
+                <div class="form-group">
+                    <label for="enrollCourseId">Course ID</label>
+                    <input type="text" id="enrollCourseId" name="course_id" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('enrollModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="enrollBtn">Enroll User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
